@@ -1,0 +1,1215 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trend Forecast — Sakura QC — Quality Inspection Demo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B84710',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FBE9DC',
+        'on-primary-container': '#5B1B00',
+        'accent': '#B84710',
+        'on-accent': '#FFFFFF',
+        'near-black': '#171717',
+        'on-near-black': '#FFFFFF',
+        'secondary': '#262626',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EAE6E1',
+        'on-secondary-container': '#171717',
+        'background': '#F3F0EC',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F6F3',
+        'surface-container': '#EDE9E3',
+        'surface-container-high': '#E2DDD5',
+        'on-surface-variant': '#52525B',
+        'outline': '#71717A',
+        'outline-variant': '#DFDAD2',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'inverse-surface': '#171717',
+        'inverse-on-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Josefin Sans"', 'sans-serif'],
+        'metric': ['"Josefin Sans"', 'sans-serif'],
+        'headline': ['"Josefin Sans"', 'sans-serif'],
+        'body': ['"Josefin Sans"', 'sans-serif'],
+        'label': ['"Josefin Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['68px', { lineHeight: '74px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'metric-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>(function (global) {
+  'use strict';
+
+  var STORAGE_KEY = 'sakura_qc_cases_v4';
+
+  var BRACKET_REF_IMAGE = '../../uploads/clipboard-4dbafd.png';
+
+  function buildPartSvgDataUri(partNo, partName, defectType) {
+    // Representative triangular sail-panel bracket silhouette with projecting mounting foot and fixing holes
+    var shape =
+      '<path d="M195,255 L235,128 L420,58 L372,228 L398,262 Q380,282 348,274 L302,246 L195,255 Z" fill="#2A2B2E" stroke="#171717" stroke-width="3"/>' +
+      '<ellipse cx="348" cy="242" rx="34" ry="18" fill="#1E1F22" stroke="#534F4A" stroke-width="2"/>' +
+      '<circle cx="332" cy="242" r="5" fill="#F2EFEA" stroke="#7A756E" stroke-width="1.5"/>' +
+      '<circle cx="364" cy="245" r="5" fill="#F2EFEA" stroke="#7A756E" stroke-width="1.5"/>' +
+      '<rect x="336" y="218" width="12" height="10" rx="2" fill="#F2EFEA"/>';
+
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340">' +
+      '<rect width="640" height="340" fill="#F2EFEA"/>' +
+      '<rect x="20" y="16" width="600" height="308" rx="10" fill="#FFFFFF" stroke="#DFDAD2" stroke-width="2"/>' +
+      shape +
+      '<text x="320" y="42" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#171717">' + (partNo || 'MB-T2-3102') + ' — ' + (partName || 'LH Side Mirror Mounting Bracket') + '</text>' +
+      '<text x="320" y="308" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#534F4A">Bracket Illustration • Demo (' + (defectType || 'Sample') + ')</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  }
+
+  var PARTS = {
+    'MB-T2-3102': {
+      partNo: 'MB-T2-3102',
+      partName: 'LH Side Mirror Mounting Bracket',
+      shortName: 'Side Mirror Mounting Bracket',
+      fitmentRef: 'Reference: Altis 2008–2013',
+      image: BRACKET_REF_IMAGE,
+      fallbackSvg: function (defectType) {
+        return buildPartSvgDataUri('MB-T2-3102', 'LH Side Mirror Mounting Bracket', defectType);
+      }
+    }
+  };
+
+  var STANDARDS = {
+    'SQC-STD-014': {
+      id: 'SQC-STD-014',
+      name: 'Surface Appearance & Handling',
+      page: 12,
+      excerpt: '(Demo Criteria) Scratches on the triangular outer face of the mounting bracket must not exceed cosmetic limits. Directional abrasions require handling fixture and tray inspection.'
+    },
+    'SQC-STD-004': {
+      id: 'SQC-STD-004',
+      name: 'Molding & Trimming',
+      page: 7,
+      excerpt: '(Demo Criteria) Sink marks at the mounting-foot transition and flash on the outer perimeter or fixing-hole rim are evaluated against holding pressure and trim die condition.'
+    },
+    'SQC-STD-021': {
+      id: 'SQC-STD-021',
+      name: 'Hole Position & Feature Integrity',
+      page: 18,
+      excerpt: '(Demo Criteria) Illustrative hole-center spacing is 30.00 ± 0.20 mm (not an OEM spec), measured strictly with a calibrated caliper/gauge. Inspect for cracks near fixing holes.'
+    },
+    'SQC-STD-030': {
+      id: 'SQC-STD-030',
+      name: 'Packaging & Protection',
+      page: 4,
+      excerpt: '(Demo Criteria) Tray divider placement and stacking orientation rules to prevent handling scratches and impact cracks on mounting brackets during transit.'
+    }
+  };
+
+  var MACHINE_META = {
+    'M-01': { line: 'Line 1', step: 'Molding', counts: [15, 1, 5, 2] },
+    'M-02': { line: 'Line 2', step: 'Molding', counts: [9, 1, 3, 1] },
+    'M-03': { line: 'Line 1', step: 'Trimming', counts: [0, 3, 4, 1] },
+    'M-04': { line: 'Line 2', step: 'Trimming', counts: [0, 2, 3, 1] },
+    'M-05': { line: 'Line 2', step: 'Handling', counts: [0, 6, 0, 1] },
+    'M-06': { line: 'Line 3', step: 'Handling', counts: [0, 4, 0, 0] },
+    'M-07': { line: 'Line 3', step: 'Hole & Feature Finishing', counts: [0, 4, 0, 2] },
+    'M-08': { line: 'Line 4', step: 'Hole & Feature Finishing', counts: [0, 2, 0, 2] },
+    'M-09': { line: 'Line 3', step: 'Packaging', counts: [0, 7, 0, 5] },
+    'M-10': { line: 'Line 4', step: 'Packaging', counts: [0, 5, 0, 3] }
+  };
+
+  var DEFECT_COLS = ['Sink Mark', 'Scratch', 'Flash', 'Crack'];
+  var PROCESS_ROWS = ['Molding', 'Trimming', 'Handling', 'Hole & Feature Finishing', 'Packaging'];
+  var ILLUSTRATIVE_ROUTE = 'Molding -> Trimming -> Hole & Feature Finishing -> Handling -> Packaging';
+
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function formatTimestamp(isoStr) {
+    if (!isoStr) return '—';
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(isoStr.trim());
+    if (!m) return isoStr;
+    var y = m[1];
+    var mo = MONTHS[parseInt(m[2], 10) - 1] || m[2];
+    var d = parseInt(m[3], 10);
+    if (!m[4]) return mo + ' ' + d + ', ' + y;
+    var hh = parseInt(m[4], 10);
+    var mm = m[5];
+    var ampm = hh >= 12 ? 'PM' : 'AM';
+    var h12 = hh % 12;
+    if (h12 === 0) h12 = 12;
+    return mo + ' ' + d + ', ' + y + ', ' + h12 + ':' + mm + ' ' + ampm;
+  }
+
+  function formatDateOnly(isoStr) {
+    if (!isoStr) return '—';
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoStr.trim());
+    if (!m) return isoStr;
+    var mo = MONTHS[parseInt(m[2], 10) - 1] || m[2];
+    return mo + ' ' + parseInt(m[3], 10) + ', ' + m[1];
+  }
+
+  function buildInitialCases() {
+    var list = [];
+    var bracket = PARTS['MB-T2-3102'];
+
+    // 1. Canonical Pending QC Cases (3 named + 21 generated = 24 Flagged Awaiting QC)
+    list.push({
+      id: 'INS-2026-0842',
+      partNo: bracket.partNo,
+      partName: bracket.partName,
+      serialNo: 'SN-3102-0842',
+      lot: 'LOT-4419',
+      receivedAt: '2026-11-26 09:14',
+      intakeLine: 'Line 2',
+      route: ILLUSTRATIVE_ROUTE,
+      defectType: 'Scratch',
+      defectLocation: 'Upper triangular outer face',
+      intakeMethod: 'Photo',
+      detectionConfidence: 94.2,
+      manualMeasurement: null,
+      aiSuggestedProcess: 'Handling',
+      aiHypothesis: 'Simulated overlay highlights scratch on upper triangular outer face; Handling suggested from abrasive tray contact. Reference photo alone does not prove root cause.',
+      aiChecksNeeded: 'Verify surface scratch against SQC-STD-014 p. 12 and confirm Pass or Reject.',
+      qcDraftNotes: 'Matches directional scratch pattern seen in INS-2026-0829 (Draft — unconfirmed).',
+      status: 'Pending QC',
+      productDecision: null,
+      routingState: 'Hold at QC Gate (Demo)',
+      sentToEngineering: false,
+      aiVerdict: null,
+      qcReviewer: null,
+      qcReviewTime: null,
+      qcNotes: '',
+      engStatus: 'Not Started',
+      confirmedProcess: null,
+      confirmedOriginLine: null,
+      confirmedOriginMachine: null,
+      confirmedCause: null,
+      correctiveAction: null,
+      actionDate: null,
+      postActionResult: 'Pending',
+      verificationNotes: null,
+      verificationDate: null,
+      verifier: null,
+      evidenceRefs: ['SQC-STD-014 p. 12', 'INS-2026-0829']
+    });
+
+    list.push({
+      id: 'INS-2026-0843',
+      partNo: bracket.partNo,
+      partName: bracket.partName,
+      serialNo: 'SN-3102-0843',
+      lot: 'LOT-4421',
+      receivedAt: '2026-11-26 09:08',
+      intakeLine: 'Line 3',
+      route: ILLUSTRATIVE_ROUTE,
+      defectType: 'Sink Mark',
+      defectLocation: 'Mounting-foot transition',
+      intakeMethod: 'Photo',
+      detectionConfidence: 78.5,
+      manualMeasurement: null,
+      aiSuggestedProcess: null,
+      aiHypothesis: 'AI could not identify originating process from reference image; flagged for QC visual review.',
+      aiChecksNeeded: 'Inspect sink mark at mounting-foot transition under standard lighting (SQC-STD-004 p. 7) and confirm Pass or Reject.',
+      qcDraftNotes: '',
+      status: 'Pending QC',
+      productDecision: null,
+      routingState: 'Hold at QC Gate (Demo)',
+      sentToEngineering: false,
+      aiVerdict: null,
+      qcReviewer: null,
+      qcReviewTime: null,
+      qcNotes: '',
+      engStatus: 'Not Started',
+      confirmedProcess: null,
+      confirmedOriginLine: null,
+      confirmedOriginMachine: null,
+      confirmedCause: null,
+      correctiveAction: null,
+      actionDate: null,
+      postActionResult: 'Pending',
+      verificationNotes: null,
+      verificationDate: null,
+      verifier: null,
+      evidenceRefs: ['SQC-STD-004 p. 7', 'INS-2026-0831']
+    });
+
+    list.push({
+      id: 'INS-2026-0840',
+      partNo: bracket.partNo,
+      partName: bracket.partName,
+      serialNo: 'SN-3102-0840',
+      lot: 'LOT-4418',
+      receivedAt: '2026-11-26 08:47',
+      intakeLine: 'Line 1',
+      route: ILLUSTRATIVE_ROUTE,
+      defectType: 'Hole-Center Spacing',
+      defectLocation: 'Lower mounting-foot fixing holes',
+      intakeMethod: 'Manual',
+      detectionConfidence: null,
+      manualMeasurement: '30.45 mm vs nominal 30.00 ± 0.20 mm (Digital Caliper • Illustrative Values • Not OEM Specifications)',
+      aiSuggestedProcess: null,
+      aiHypothesis: 'Manual gauge entry — no AI image detection applied.',
+      aiChecksNeeded: 'Verify caliper reading against illustrative hole-center spacing criteria (SQC-STD-021 p. 18).',
+      qcDraftNotes: '',
+      status: 'Pending QC',
+      productDecision: null,
+      routingState: 'Hold at QC Gate (Demo)',
+      sentToEngineering: false,
+      aiVerdict: null,
+      qcReviewer: null,
+      qcReviewTime: null,
+      qcNotes: '',
+      engStatus: 'Not Started',
+      confirmedProcess: null,
+      confirmedOriginLine: null,
+      confirmedOriginMachine: null,
+      confirmedCause: null,
+      correctiveAction: null,
+      actionDate: null,
+      postActionResult: 'Pending',
+      verificationNotes: null,
+      verificationDate: null,
+      verifier: null,
+      evidenceRefs: ['SQC-STD-021 p. 18', 'INS-2026-0822']
+    });
+
+    var defectTypes = ['Scratch', 'Sink Mark', 'Flash', 'Crack'];
+    var locations = ['Triangular outer face', 'Mounting-foot transition', 'Outer perimeter / fixing-hole rim', 'Near fixing hole'];
+
+    for (var pIdx = 1; pIdx <= 21; pIdx++) {
+      var pDef = defectTypes[pIdx % 4];
+      var pLine = 'Line ' + ((pIdx % 4) + 1);
+      var day = 25 - Math.floor(pIdx / 6);
+      var isManual = pIdx % 5 === 0;
+      list.push({
+        id: 'INS-2026-' + (843 + pIdx),
+        partNo: bracket.partNo,
+        partName: bracket.partName,
+        serialNo: 'SN-3102-' + (843 + pIdx),
+        lot: 'LOT-' + (4421 + pIdx),
+        receivedAt: '2026-11-' + pad2(day) + ' ' + pad2(8 + (pIdx % 8)) + ':' + pad2((pIdx * 7) % 60),
+        intakeLine: pLine,
+        route: ILLUSTRATIVE_ROUTE,
+        defectType: pDef,
+        defectLocation: locations[pIdx % 4],
+        intakeMethod: isManual ? 'Manual' : 'Photo',
+        detectionConfidence: isManual ? null : Number((82 + (pIdx % 14)).toFixed(1)),
+        manualMeasurement: isManual ? '30.38 mm vs nominal 30.00 ± 0.20 mm (Digital Caliper • Illustrative Values • Not OEM Specifications)' : null,
+        aiSuggestedProcess: pIdx % 3 === 0 ? null : PROCESS_ROWS[pIdx % 5],
+        aiHypothesis: pIdx % 3 === 0 ? 'AI could not suggest a process' : ('Simulated overlay flags ' + pDef.toLowerCase() + '; ' + PROCESS_ROWS[pIdx % 5] + ' suggested for check.'),
+        aiChecksNeeded: 'Verify defect severity and confirm Pass or Reject.',
+        qcDraftNotes: '',
+        status: 'Pending QC',
+        productDecision: null,
+        routingState: 'Hold at QC Gate (Demo)',
+        sentToEngineering: false,
+        aiVerdict: null,
+        qcReviewer: null,
+        qcReviewTime: null,
+        qcNotes: '',
+        engStatus: 'Not Started',
+        confirmedProcess: null,
+        confirmedOriginLine: null,
+        confirmedOriginMachine: null,
+        confirmedCause: null,
+        correctiveAction: null,
+        actionDate: null,
+        postActionResult: 'Pending',
+        verificationNotes: null,
+        verificationDate: null,
+        verifier: null,
+        evidenceRefs: ['SQC-STD-014 p. 12']
+      });
+    }
+
+    // 2. Canonical Confirmed Engineering Origin Cases (Exact 92 matching M-01..M-10 x 4 defects)
+    var namedConfirmed = {
+      'M-01|Sink Mark': {
+        id: 'INS-2026-0831',
+        partNo: bracket.partNo,
+        lot: 'LOT-4412',
+        receivedAt: '2026-11-24 11:20',
+        intakeLine: 'Line 1',
+        defectType: 'Sink Mark',
+        defectLocation: 'Mounting-foot transition',
+        intakeMethod: 'Photo',
+        detectionConfidence: 89.4,
+        aiSuggestedProcess: 'Packaging',
+        aiHypothesis: 'AI incorrectly suggested Packaging; reference image did not prove cause.',
+        aiVerdict: 'AI Wrong',
+        qcNotes: 'Confirmed sink mark at mounting-foot transition; rejected at QC gate.',
+        confirmedCause: 'Holding pressure below demo standard',
+        correctiveAction: 'Adjust molding process parameters per demo standard',
+        qcReviewer: 'R. Takahashi',
+        qcReviewTime: '2026-11-24 14:05',
+        verifier: 'R. Takahashi',
+        actionDate: '2026-11-24',
+        verificationDate: '2026-11-25',
+        verificationNotes: 'Holding pressure restored; follow-up lot passed visual check.',
+        evidenceRefs: ['SQC-STD-004 p. 7']
+      },
+      'M-02|Sink Mark': {
+        id: 'INS-2026-0824',
+        partNo: bracket.partNo,
+        lot: 'LOT-4408',
+        receivedAt: '2026-11-23 09:15',
+        intakeLine: 'Line 2',
+        defectType: 'Sink Mark',
+        defectLocation: 'Mounting-foot transition',
+        intakeMethod: 'Photo',
+        detectionConfidence: 91.0,
+        aiSuggestedProcess: 'Molding',
+        aiHypothesis: 'AI suspected Molding (demo cooling issue).',
+        aiVerdict: 'AI Correct',
+        qcNotes: 'Confirmed bracket sink mark above demo limit; rejected at QC gate.',
+        confirmedCause: 'Demo mold cooling imbalance',
+        correctiveAction: 'Inspect and balance M-02 cooling channels',
+        qcReviewer: 'R. Takahashi',
+        qcReviewTime: '2026-11-23 10:30',
+        verifier: 'R. Takahashi',
+        actionDate: '2026-11-23',
+        verificationDate: '2026-11-24',
+        verificationNotes: 'Cooling flow balanced; no recurrence in next 20 brackets.',
+        evidenceRefs: ['SQC-STD-004 p. 7']
+      },
+      'M-05|Scratch': {
+        id: 'INS-2026-0829',
+        partNo: bracket.partNo,
+        lot: 'LOT-4410',
+        receivedAt: '2026-11-24 14:00',
+        intakeLine: 'Line 2',
+        defectType: 'Scratch',
+        defectLocation: 'Triangular outer face',
+        intakeMethod: 'Photo',
+        detectionConfidence: 93.6,
+        aiSuggestedProcess: 'Handling',
+        aiHypothesis: 'AI suspected Handling (abrasive contact on handling fixture).',
+        aiVerdict: 'AI Correct',
+        qcNotes: 'Confirmed scratch on triangular outer face exceeding demo limit; rejected at QC gate.',
+        confirmedCause: 'Hard debris / contact on handling fixture',
+        correctiveAction: 'Clean handling fixture and add protective pads',
+        qcReviewer: 'H. Tanaka',
+        qcReviewTime: '2026-11-24 16:20',
+        verifier: 'H. Tanaka',
+        actionDate: '2026-11-24',
+        verificationDate: '2026-11-25',
+        verificationNotes: 'Fixture cleaned and protective pads installed; follow-up lot passed.',
+        evidenceRefs: ['SQC-STD-014 p. 12']
+      },
+      'M-07|Crack': {
+        id: 'INS-2026-0822',
+        partNo: bracket.partNo,
+        lot: 'LOT-4406',
+        receivedAt: '2026-11-23 10:05',
+        intakeLine: 'Line 3',
+        defectType: 'Crack',
+        defectLocation: 'Near fixing hole',
+        intakeMethod: 'Manual',
+        detectionConfidence: null,
+        aiSuggestedProcess: null,
+        aiHypothesis: 'Manual inspection entry (no AI image evaluation).',
+        aiVerdict: 'Not Evaluated',
+        qcNotes: 'Confirmed hairline crack near fixing hole; rejected at QC gate.',
+        confirmedCause: 'Excess clamping force during feature finishing',
+        correctiveAction: 'Adjust clamping fixture pressure',
+        qcReviewer: 'H. Tanaka',
+        qcReviewTime: '2026-11-23 11:40',
+        verifier: 'H. Tanaka',
+        actionDate: '2026-11-23',
+        verificationDate: '2026-11-24',
+        verificationNotes: 'Clamping fixture pressure adjusted and verified.',
+        evidenceRefs: ['SQC-STD-021 p. 18']
+      }
+    };
+
+    var stdByStep = {
+      'Molding': 'SQC-STD-004 p. 7',
+      'Trimming': 'SQC-STD-004 p. 7',
+      'Handling': 'SQC-STD-014 p. 12',
+      'Hole & Feature Finishing': 'SQC-STD-021 p. 18',
+      'Packaging': 'SQC-STD-030 p. 4'
+    };
+
+    var seqId = 720;
+    Object.keys(MACHINE_META).forEach(function (mId) {
+      var meta = MACHINE_META[mId];
+      meta.counts.forEach(function (cnt, dIdx) {
+        var defect = DEFECT_COLS[dIdx];
+        var key = mId + '|' + defect;
+        for (var i = 0; i < cnt; i++) {
+          if (i === 0 && namedConfirmed[key]) {
+            var nc = namedConfirmed[key];
+            list.push({
+              id: nc.id,
+              partNo: bracket.partNo,
+              partName: bracket.partName,
+              serialNo: 'SN-3102-' + nc.id.slice(-4),
+              lot: nc.lot,
+              receivedAt: nc.receivedAt,
+              intakeLine: nc.intakeLine,
+              route: ILLUSTRATIVE_ROUTE,
+              defectType: nc.defectType,
+              defectLocation: nc.defectLocation,
+              intakeMethod: nc.intakeMethod,
+              detectionConfidence: nc.detectionConfidence,
+              manualMeasurement: nc.intakeMethod === 'Manual' ? 'Verified with calibrated hole-feature gauge (Illustrative)' : null,
+              aiSuggestedProcess: nc.aiSuggestedProcess,
+              aiHypothesis: nc.aiHypothesis,
+              aiChecksNeeded: 'Confirmed by QC.',
+              qcDraftNotes: '',
+              status: 'Confirmed',
+              productDecision: 'Reject',
+              routingState: 'Diverted to Reject Lane (Demo)',
+              sentToEngineering: true,
+              aiVerdict: nc.aiVerdict,
+              qcReviewer: nc.qcReviewer,
+              qcReviewTime: nc.qcReviewTime,
+              qcNotes: nc.qcNotes,
+              engStatus: 'Verified',
+              confirmedProcess: meta.step,
+              confirmedOriginLine: meta.line,
+              confirmedOriginMachine: mId,
+              confirmedCause: nc.confirmedCause,
+              correctiveAction: nc.correctiveAction,
+              actionDate: nc.actionDate,
+              postActionResult: 'Pass',
+              verificationNotes: nc.verificationNotes,
+              verificationDate: nc.verificationDate,
+              verifier: nc.verifier,
+              evidenceRefs: nc.evidenceRefs
+            });
+          } else {
+            seqId++;
+            var dayNum = 1 + (seqId % 24);
+            var isAiCorrect = (seqId % 4 !== 0);
+            var revName = seqId % 2 === 0 ? 'H. Tanaka' : 'R. Takahashi';
+            list.push({
+              id: 'INS-2026-0' + seqId,
+              partNo: bracket.partNo,
+              partName: bracket.partName,
+              serialNo: 'SN-3102-0' + seqId,
+              lot: 'LOT-' + (4300 + (seqId % 115)),
+              receivedAt: '2026-11-' + pad2(dayNum) + ' ' + pad2(8 + (seqId % 9)) + ':10',
+              intakeLine: meta.line,
+              route: ILLUSTRATIVE_ROUTE,
+              defectType: defect,
+              defectLocation: locations[seqId % 4],
+              intakeMethod: 'Photo',
+              detectionConfidence: Number((86 + (seqId % 11)).toFixed(1)),
+              manualMeasurement: null,
+              aiSuggestedProcess: isAiCorrect ? meta.step : 'Packaging',
+              aiHypothesis: isAiCorrect ? ('AI suspected ' + meta.step) : 'AI suspected Packaging',
+              aiChecksNeeded: 'Confirmed by QC.',
+              qcDraftNotes: '',
+              status: 'Confirmed',
+              productDecision: 'Reject',
+              routingState: 'Diverted to Reject Lane (Demo)',
+              sentToEngineering: true,
+              aiVerdict: isAiCorrect ? 'AI Correct' : 'AI Wrong',
+              qcReviewer: revName,
+              qcReviewTime: '2026-11-' + pad2(dayNum) + ' ' + pad2(10 + (seqId % 7)) + ':30',
+              qcNotes: 'Confirmed ' + defect.toLowerCase() + ' defect on bracket; rejected at QC gate.',
+              engStatus: 'Verified',
+              confirmedProcess: meta.step,
+              confirmedOriginLine: meta.line,
+              confirmedOriginMachine: mId,
+              confirmedCause: 'Confirmed demo root cause in ' + meta.step + ' (' + mId + ')',
+              correctiveAction: 'Adjusted process parameters and inspected ' + mId,
+              actionDate: '2026-11-' + pad2(dayNum),
+              postActionResult: 'Pass',
+              verificationNotes: 'Follow-up check passed.',
+              verificationDate: '2026-11-' + pad2(Math.min(26, dayNum + 1)),
+              verifier: revName,
+              evidenceRefs: [stdByStep[meta.step]]
+            });
+          }
+        }
+      });
+    });
+
+    // 3. Canonical Reviewed Unknown Engineering Origin Cases (0817 + 11 generated = 12 Unknown)
+    list.push({
+      id: 'INS-2026-0817',
+      partNo: bracket.partNo,
+      partName: bracket.partName,
+      serialNo: 'SN-3102-0817',
+      lot: 'LOT-4398',
+      receivedAt: '2026-11-22 15:00',
+      intakeLine: 'Line 3',
+      route: ILLUSTRATIVE_ROUTE,
+      defectType: 'Sink Mark',
+      defectLocation: 'Mounting-foot transition',
+      intakeMethod: 'Photo',
+      detectionConfidence: 81.2,
+      manualMeasurement: null,
+      aiSuggestedProcess: null,
+      aiHypothesis: 'AI could not identify a suspected process.',
+      aiChecksNeeded: 'Confirmed by QC.',
+      qcDraftNotes: '',
+      status: 'Unknown',
+      productDecision: 'Reject',
+      routingState: 'Diverted to Reject Lane (Demo)',
+      sentToEngineering: true,
+      aiVerdict: 'AI Not Identified',
+      qcReviewer: 'H. Tanaka',
+      qcReviewTime: '2026-11-22 17:10',
+      qcNotes: 'Confirmed sink mark at mounting-foot transition; rejected at QC gate. Sent to engineering for origin trace.',
+      engStatus: 'Investigating',
+      confirmedProcess: 'Unknown',
+      confirmedOriginLine: null,
+      confirmedOriginMachine: null,
+      confirmedCause: 'Unknown — origin under investigation',
+      correctiveAction: 'Monitor next production lot for recurrence',
+      actionDate: '2026-11-22',
+      postActionResult: 'Pending',
+      verificationNotes: 'Investigation ongoing; incoming Line 3 is NOT confirmed as origin.',
+      verificationDate: null,
+      verifier: 'H. Tanaka',
+      evidenceRefs: ['SQC-STD-004 p. 7']
+    });
+
+    for (var u = 1; u <= 11; u++) {
+      var uDay = 2 + (u * 2) % 20;
+      var uRev = u % 2 === 0 ? 'H. Tanaka' : 'R. Takahashi';
+      list.push({
+        id: 'INS-2026-06' + pad2(u),
+        partNo: bracket.partNo,
+        partName: bracket.partName,
+        serialNo: 'SN-3102-06' + pad2(u),
+        lot: 'LOT-' + (4310 + u),
+        receivedAt: '2026-11-' + pad2(uDay) + ' 11:00',
+        intakeLine: 'Line ' + ((u % 4) + 1),
+        route: ILLUSTRATIVE_ROUTE,
+        defectType: defectTypes[u % 4],
+        defectLocation: locations[u % 4],
+        intakeMethod: 'Photo',
+        detectionConfidence: 77.0,
+        manualMeasurement: null,
+        aiSuggestedProcess: null,
+        aiHypothesis: 'AI could not identify a suspected process.',
+        aiChecksNeeded: 'Confirmed by QC.',
+        qcDraftNotes: '',
+        status: 'Unknown',
+        productDecision: 'Reject',
+        routingState: 'Diverted to Reject Lane (Demo)',
+        sentToEngineering: true,
+        aiVerdict: 'AI Not Identified',
+        qcReviewer: uRev,
+        qcReviewTime: '2026-11-' + pad2(uDay) + ' 15:20',
+        qcNotes: 'Confirmed defect at QC gate; engineering investigation open.',
+        engStatus: 'Investigating',
+        confirmedProcess: 'Unknown',
+        confirmedOriginLine: null,
+        confirmedOriginMachine: null,
+        confirmedCause: 'Unknown — awaiting comparative lot data',
+        correctiveAction: 'Continue lot monitoring',
+        actionDate: '2026-11-' + pad2(uDay),
+        postActionResult: 'Pending',
+        verificationNotes: 'Awaiting follow-up lot inspection.',
+        verificationDate: null,
+        verifier: uRev,
+        evidenceRefs: ['SQC-STD-014 p. 12']
+      });
+    }
+
+    // 4. Canonical Clear Rule-Passed Parts (72 Auto-Pass samples -> 72 + 104 + 24 = 200 total inspected)
+    for (var g = 1; g <= 72; g++) {
+      var gDay = 1 + (g % 26);
+      list.push({
+        id: 'INS-2026-05' + pad2(g),
+        partNo: bracket.partNo,
+        partName: bracket.partName,
+        serialNo: 'SN-3102-05' + pad2(g),
+        lot: 'LOT-' + (4200 + g),
+        receivedAt: '2026-11-' + pad2(gDay) + ' ' + pad2(8 + (g % 9)) + ':' + pad2((g * 5) % 60),
+        intakeLine: 'Line ' + ((g % 4) + 1),
+        route: ILLUSTRATIVE_ROUTE,
+        defectType: 'No Defect Detected',
+        defectLocation: 'Full bracket surface clear',
+        intakeMethod: 'Photo',
+        detectionConfidence: null,
+        manualMeasurement: null,
+        aiSuggestedProcess: null,
+        aiHypothesis: 'No visible defect detected; cleared under QC-approved demo rule.',
+        aiChecksNeeded: 'None required (auto-passed under QC-approved demo rule).',
+        qcDraftNotes: '',
+        status: 'Auto-Pass',
+        productDecision: 'Pass',
+        routingState: 'Released to Main Lane (Demo)',
+        sentToEngineering: false,
+        aiVerdict: 'Rule Pass',
+        qcReviewer: 'QC-Approved Demo Rule',
+        qcReviewTime: '2026-11-' + pad2(gDay) + ' ' + pad2(8 + (g % 9)) + ':' + pad2((g * 5) % 60),
+        qcNotes: 'Clear bracket released to main lane under QC-approved demo rule.',
+        engStatus: 'Not Applicable',
+        confirmedProcess: null,
+        confirmedOriginLine: null,
+        confirmedOriginMachine: null,
+        confirmedCause: null,
+        correctiveAction: null,
+        actionDate: null,
+        postActionResult: 'Pass',
+        verificationNotes: null,
+        verificationDate: null,
+        verifier: null,
+        evidenceRefs: ['SQC-STD-014 p. 12']
+      });
+    }
+
+    return list;
+  }
+
+  function loadCases() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length >= 200) return parsed;
+      }
+    } catch (e) {}
+    var initial = buildInitialCases();
+    saveCases(initial);
+    return initial;
+  }
+
+  function saveCases(cases) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cases)); } catch (e) {}
+  }
+
+  function getStats(cases) {
+    var totalInspected = cases.length;
+    var rulePass = 0;
+    var qcPass = 0;
+    var pending = 0;
+    var confirmedOrigin = 0;
+    var unknownOrigin = 0;
+    var aiCorrect = 0;
+    var aiWrong = 0;
+    var aiNotEval = 0;
+
+    cases.forEach(function (c) {
+      if (c.status === 'Auto-Pass') rulePass++;
+      else if (c.status === 'QC-Pass') qcPass++;
+      else if (c.status === 'Pending QC') pending++;
+      else if (c.status === 'Confirmed') confirmedOrigin++;
+      else if (c.status === 'Unknown') unknownOrigin++;
+
+      if (c.status === 'Confirmed' || c.status === 'Unknown') {
+        if (c.aiVerdict === 'AI Correct') aiCorrect++;
+        else if (c.aiVerdict === 'AI Wrong') aiWrong++;
+        else aiNotEval++;
+      }
+    });
+
+    var qcRejects = confirmedOrigin + unknownOrigin;
+    var flaggedTotal = pending + qcRejects + qcPass;
+    var qcProcessed = qcRejects + qcPass;
+    var totalFinalDecisions = rulePass + qcProcessed;
+
+    return {
+      totalInspected: totalInspected,
+      rulePass: rulePass,
+      qcPass: qcPass,
+      totalPass: rulePass + qcPass,
+      pending: pending,
+      qcRejects: qcRejects,
+      confirmedOrigin: confirmedOrigin,
+      unknownOrigin: unknownOrigin,
+      flaggedTotal: flaggedTotal,
+      qcProcessed: qcProcessed,
+      totalFinalDecisions: totalFinalDecisions,
+      aiCorrect: aiCorrect,
+      aiWrong: aiWrong,
+      aiNotEval: aiNotEval
+    };
+  }
+
+  function addIntakeCase(payload) {
+    var cases = loadCases();
+    if (payload.id && cases.some(function (c) { return c.id === payload.id; })) {
+      return payload.id;
+    }
+    var maxNum = 864;
+    cases.forEach(function (c) {
+      var m = /INS-2026-(\d+)/.exec(c.id);
+      if (m) {
+        var n = parseInt(m[1], 10);
+        if (n > maxNum) maxNum = n;
+      }
+    });
+    var newId = 'INS-2026-' + (maxNum + 1);
+    var pInfo = PARTS['MB-T2-3102'];
+    var isRulePass = payload.status === 'Auto-Pass';
+
+    var record = {
+      id: newId,
+      partNo: pInfo.partNo,
+      partName: pInfo.partName,
+      serialNo: payload.serialNo || ('SN-3102-' + (maxNum + 1)),
+      lot: payload.lot || 'LOT-4499',
+      receivedAt: payload.receivedAt || '2026-11-26 10:15',
+      intakeLine: payload.intakeLine || 'Line 2',
+      route: payload.route || ILLUSTRATIVE_ROUTE,
+      defectType: payload.defectType || (isRulePass ? 'No Defect Detected' : 'Scratch'),
+      defectLocation: payload.defectLocation || (isRulePass ? 'Full bracket surface clear' : 'Upper triangular outer face'),
+      intakeMethod: payload.intakeMethod || 'Photo',
+      detectionConfidence: payload.detectionConfidence !== undefined ? payload.detectionConfidence : (isRulePass ? null : 91.0),
+      manualMeasurement: payload.manualMeasurement || null,
+      aiSuggestedProcess: payload.aiSuggestedProcess || null,
+      aiHypothesis: payload.aiHypothesis || (isRulePass ? 'No visible defect detected; cleared under QC-approved demo rule.' : 'Flagged for QC visual verification.'),
+      aiChecksNeeded: payload.aiChecksNeeded || (isRulePass ? 'None required.' : 'Verify defect severity and confirm Pass or Reject.'),
+      qcDraftNotes: payload.notes || '',
+      status: isRulePass ? 'Auto-Pass' : 'Pending QC',
+      productDecision: isRulePass ? 'Pass' : null,
+      routingState: isRulePass ? 'Released to Main Lane (Demo)' : 'Hold at QC Gate (Demo)',
+      sentToEngineering: false,
+      aiVerdict: isRulePass ? 'Rule Pass' : null,
+      qcReviewer: isRulePass ? 'QC-Approved Demo Rule' : null,
+      qcReviewTime: isRulePass ? (payload.receivedAt || '2026-11-26 10:15') : null,
+      qcNotes: isRulePass ? 'Clear bracket released under QC-approved demo rule.' : '',
+      engStatus: isRulePass ? 'Not Applicable' : 'Not Started',
+      confirmedProcess: null,
+      confirmedOriginLine: null,
+      confirmedOriginMachine: null,
+      confirmedCause: null,
+      correctiveAction: null,
+      actionDate: null,
+      postActionResult: isRulePass ? 'Pass' : 'Pending',
+      verificationNotes: null,
+      verificationDate: null,
+      verifier: null,
+      evidenceRefs: ['SQC-STD-014 p. 12']
+    };
+    cases.unshift(record);
+    saveCases(cases);
+    return newId;
+  }
+
+  function confirmQcDecision(id, update) {
+    var cases = loadCases();
+    var idx = cases.findIndex(function (c) { return c.id === id; });
+    if (idx === -1) return null;
+    var c = cases[idx];
+    var isReject = update.productDecision === 'Reject';
+
+    c.productDecision = isReject ? 'Reject' : 'Pass';
+    c.qcNotes = update.qcNotes || '';
+    c.aiVerdict = update.aiVerdict || 'AI Not Identified';
+    c.qcReviewer = update.qcReviewer || 'H. Tanaka';
+    c.qcReviewTime = update.qcReviewTime || '2026-11-26 10:30';
+
+    if (isReject) {
+      c.status = 'Unknown';
+      c.routingState = 'Reject Command Sent (Demo)';
+      c.engStatus = c.engStatus === 'Not Applicable' ? 'Not Started' : (c.engStatus || 'Not Started');
+    } else {
+      c.status = 'QC-Pass';
+      c.routingState = 'Release Command Sent (Demo)';
+      c.sentToEngineering = false;
+      c.engStatus = 'Not Applicable';
+      c.confirmedProcess = null;
+      c.confirmedOriginLine = null;
+      c.confirmedOriginMachine = null;
+    }
+    saveCases(cases);
+    return c;
+  }
+
+  function simulateRoutingAck(id) {
+    var cases = loadCases();
+    var idx = cases.findIndex(function (c) { return c.id === id; });
+    if (idx === -1) return null;
+    var c = cases[idx];
+    if (c.productDecision === 'Reject') {
+      c.routingState = 'Diverted to Reject Lane (Demo)';
+    } else if (c.productDecision === 'Pass') {
+      c.routingState = 'Released to Main Lane (Demo)';
+    }
+    saveCases(cases);
+    return c;
+  }
+
+  function sendToEngineering(id) {
+    var cases = loadCases();
+    var idx = cases.findIndex(function (c) { return c.id === id; });
+    if (idx === -1) return null;
+    var c = cases[idx];
+    if (c.productDecision !== 'Reject') return null;
+    c.sentToEngineering = true;
+    if (!c.engStatus || c.engStatus === 'Not Applicable') c.engStatus = 'Not Started';
+    saveCases(cases);
+    return c;
+  }
+
+  function saveEngineeringInvestigation(id, update) {
+    var cases = loadCases();
+    var idx = cases.findIndex(function (c) { return c.id === id; });
+    if (idx === -1) return null;
+    var c = cases[idx];
+    var isUnknown = !update.confirmedProcess || update.confirmedProcess === 'Unknown';
+
+    c.sentToEngineering = true;
+    c.status = isUnknown ? 'Unknown' : 'Confirmed';
+    c.confirmedProcess = isUnknown ? 'Unknown' : update.confirmedProcess;
+    c.confirmedOriginLine = isUnknown ? null : (update.confirmedOriginLine || null);
+    c.confirmedOriginMachine = isUnknown ? null : (update.confirmedOriginMachine || 'Unconfirmed Machine');
+    c.confirmedCause = update.confirmedCause || '';
+    c.correctiveAction = update.correctiveAction || '';
+    c.actionDate = update.actionDate || '2026-11-26';
+    c.engStatus = update.engStatus || (update.correctiveAction ? 'Action Taken' : 'Investigating');
+    if (update.evidenceRefs) c.evidenceRefs = update.evidenceRefs;
+    saveCases(cases);
+    return c;
+  }
+
+  function recordVerification(id, update) {
+    var cases = loadCases();
+    var idx = cases.findIndex(function (c) { return c.id === id; });
+    if (idx === -1) return null;
+    var c = cases[idx];
+    c.postActionResult = update.postActionResult || 'Pending';
+    c.verificationNotes = update.verificationNotes || '';
+    c.verificationDate = update.verificationDate || '2026-11-26';
+    c.verifier = update.verifier || 'Lead Production Engineer';
+    if (c.postActionResult === 'Fail') {
+      c.engStatus = 'Reopened';
+    } else if (c.postActionResult === 'Pass' && update.closeNow) {
+      c.engStatus = 'Verified';
+    }
+    saveCases(cases);
+    return c;
+  }
+
+  function resetDemo() {
+    var initial = buildInitialCases();
+    saveCases(initial);
+    return initial;
+  }
+
+  global.SakuraStore = {
+    PARTS: PARTS,
+    STANDARDS: STANDARDS,
+    MACHINE_META: MACHINE_META,
+    DEFECT_COLS: DEFECT_COLS,
+    PROCESS_ROWS: PROCESS_ROWS,
+    ILLUSTRATIVE_ROUTE: ILLUSTRATIVE_ROUTE,
+    formatTimestamp: formatTimestamp,
+    formatDateOnly: formatDateOnly,
+    loadCases: loadCases,
+    saveCases: saveCases,
+    getStats: getStats,
+    addIntakeCase: addIntakeCase,
+    confirmQcDecision: confirmQcDecision,
+    simulateRoutingAck: simulateRoutingAck,
+    sendToEngineering: sendToEngineering,
+    saveEngineeringInvestigation: saveEngineeringInvestigation,
+    recordVerification: recordVerification,
+    resetDemo: resetDemo
+  };
+})(window);
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Josefin+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html, body { font-family: 'Josefin Sans', 'Inter', sans-serif; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Near-Black #171717 Sidebar -->
+  <aside class="w-64 shrink-0 bg-near-black text-on-near-black min-h-[1024px] flex flex-col justify-between border-r border-secondary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="p-6 flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <a href="../home/Home.html" class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded bg-surface text-near-black inline-flex items-center justify-center">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+          </span>
+          <span class="font-headline text-headline-sm text-on-near-black" data-design-text-token="headline-sm">Sakura QC</span>
+        </a>
+        <span class="inline-flex self-start items-center gap-1.5 px-2.5 py-0.5 rounded bg-secondary text-on-near-black/90 font-label text-label-sm">
+          DEMO / Sample Data
+        </span>
+      </div>
+
+      <nav aria-label="Application navigation" class="flex flex-col gap-1">
+        <a href="../intake/Intake.html" class="px-3 py-2.5 rounded font-label text-label-md text-on-near-black/75 hover:text-on-near-black hover:bg-secondary transition-colors duration-state-change">Live Inspection (Intake)</a>
+        <a href="../review-queue/ReviewQueue.html" class="px-3 py-2.5 rounded font-label text-label-md text-on-near-black/75 hover:text-on-near-black hover:bg-secondary transition-colors duration-state-change">QC Queue</a>
+        <a href="../log-a-defect/LogADefect.html" class="px-3 py-2.5 rounded font-label text-label-md text-on-near-black/75 hover:text-on-near-black hover:bg-secondary transition-colors duration-state-change">Manual Entry</a>
+        <a href="../defect-history/DefectHistory.html" class="px-3 py-2.5 rounded font-label text-label-md text-on-near-black/75 hover:text-on-near-black hover:bg-secondary transition-colors duration-state-change">Defect History</a>
+        <a href="../standards-library/StandardsLibrary.html" class="px-3 py-2.5 rounded font-label text-label-md text-on-near-black/75 hover:text-on-near-black hover:bg-secondary transition-colors duration-state-change">Standards &amp; RAG</a>
+        <a href="../dashboard/Dashboard.html" class="px-3 py-2.5 rounded font-label text-label-md text-on-near-black/75 hover:text-on-near-black hover:bg-secondary transition-colors duration-state-change">Dashboard</a>
+        <a href="../heatmap/HeatMap.html" class="px-3 py-2.5 rounded font-label text-label-md text-on-near-black/75 hover:text-on-near-black hover:bg-secondary transition-colors duration-state-change">Heat Map</a>
+        <a href="../trend-forecast/TrendForecast.html" aria-current="page" class="px-3 py-2.5 rounded font-label text-label-md bg-primary text-on-primary">Trend Forecast</a>
+        <a href="../production-feedback/ProductionFeedback.html" class="px-3 py-2.5 rounded font-label text-label-md text-on-near-black/75 hover:text-on-near-black hover:bg-secondary transition-colors duration-state-change">Engineering Feedback</a>
+      </nav>
+    </div>
+
+    <div class="p-6 border-t border-secondary flex flex-col gap-3">
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-near-black/60">Active Role</span>
+        <select id="role-switcher" aria-label="Active role" class="rounded border border-secondary bg-secondary px-2.5 py-2 font-label text-label-sm text-on-near-black focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="Chairman">Chairman</option>
+          <option value="QC Expert">QC Expert</option>
+          <option value="User">User</option>
+          <option value="Production Manager">Production Manager</option>
+          <option value="Lead Production Engineer">Lead Production Engineer</option>
+        </select>
+      </label>
+      <a href="../sign-in/SignIn.html" class="inline-flex items-center gap-2 font-label text-label-md text-on-near-black/75 hover:text-on-near-black py-1">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 min-w-0">
+    <main class="w-full max-w-7xl mx-auto px-8 py-7 flex flex-col gap-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm">Illustrative Outlook</span>
+            <span id="trend-confirmed-badge" class="font-label text-label-sm text-on-surface-variant">92 Confirmed Origin Cases • 200 Total Inspected</span>
+          </div>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Process Trend &amp; Watchlist</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Historical confirmed reject counts by originating process with Sakura AI weekly and monthly summaries.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2" role="group" aria-label="Timeframe switcher">
+          <button type="button" data-tf="weekly" class="tf-btn px-3.5 py-2 rounded bg-near-black text-on-near-black font-label text-label-md">Weekly</button>
+          <button type="button" data-tf="monthly" class="tf-btn px-3.5 py-2 rounded bg-surface border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low">Monthly</button>
+        </div>
+      </div>
+
+      <!-- Validation Disclaimer -->
+      <section class="rounded-lg bg-warning-container/60 border border-warning/30 px-5 py-3.5 flex items-start gap-3">
+        <span class="material-symbols-outlined text-[20px] text-warning mt-0.5" aria-hidden="true">info</span>
+        <p class="font-body text-body-md text-on-warning-container">
+          <strong>Validation Notice:</strong> Predictions require sufficient history and validation. This demo does not forecast future defect rates or production volumes; the shaded zone below is an illustrative watchlist outlook only.
+        </p>
+      </section>
+
+      <!-- Historical Case Counts by Confirmed Process + Illustrative Outlook -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 id="chart-title" class="font-headline text-headline-sm text-on-surface">Confirmed Case Counts by Process (Weekly)</h2>
+          <div id="trend-legend" class="flex flex-wrap items-center gap-4 font-label text-label-sm"></div>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 880 260" class="w-full h-60" role="img" aria-label="Historical confirmed case counts by originating process">
+            <line x1="60" y1="35" x2="840" y2="35" stroke="#DFDAD2" stroke-width="1"></line>
+            <line x1="60" y1="90" x2="840" y2="90" stroke="#DFDAD2" stroke-width="1"></line>
+            <line x1="60" y1="145" x2="840" y2="145" stroke="#DFDAD2" stroke-width="1"></line>
+            <line x1="60" y1="200" x2="840" y2="200" stroke="#DFDAD2" stroke-width="1"></line>
+
+            <text x="50" y="39" text-anchor="end" class="fill-on-surface-variant text-[12px] font-body tabular-nums">15</text>
+            <text x="50" y="94" text-anchor="end" class="fill-on-surface-variant text-[12px] font-body tabular-nums">10</text>
+            <text x="50" y="149" text-anchor="end" class="fill-on-surface-variant text-[12px] font-body tabular-nums">5</text>
+            <text x="50" y="204" text-anchor="end" class="fill-on-surface-variant text-[12px] font-body tabular-nums">0</text>
+
+            <!-- Illustrative Outlook Shaded Zone -->
+            <rect x="520" y="35" width="320" height="165" fill="#FBE9DC" opacity="0.45"></rect>
+            <text x="680" y="55" text-anchor="middle" class="fill-primary text-[12px] font-label font-semibold">Illustrative Watchlist Zone (Non-Predictive)</text>
+
+            <!-- Actual Confirmed Counts: Molding -->
+            <polyline fill="none" stroke="#171717" stroke-width="3" points="80,105 225,92 370,112 520,78"></polyline>
+            <circle cx="80" cy="105" r="4" fill="#171717"></circle>
+            <circle cx="225" cy="92" r="4" fill="#171717"></circle>
+            <circle cx="370" cy="112" r="4" fill="#171717"></circle>
+            <circle cx="520" cy="78" r="4" fill="#171717"></circle>
+
+            <!-- Actual Confirmed Counts: Packaging -->
+            <polyline fill="none" stroke="#B84710" stroke-width="2.5" points="80,156 225,145 370,152 520,132"></polyline>
+            <circle cx="80" cy="156" r="3.5" fill="#B84710"></circle>
+            <circle cx="225" cy="145" r="3.5" fill="#B84710"></circle>
+            <circle cx="370" cy="152" r="3.5" fill="#B84710"></circle>
+            <circle cx="520" cy="132" r="3.5" fill="#B84710"></circle>
+
+            <!-- Illustrative Dashed Band -->
+            <polyline fill="none" stroke="#B84710" stroke-width="2.5" stroke-dasharray="6 5" points="520,78 680,72 820,68"></polyline>
+
+            <text x="80" y="228" text-anchor="middle" class="fill-on-surface-variant text-[12px] font-body tabular-nums">Week 1</text>
+            <text x="225" y="228" text-anchor="middle" class="fill-on-surface-variant text-[12px] font-body tabular-nums">Week 2</text>
+            <text x="370" y="228" text-anchor="middle" class="fill-on-surface-variant text-[12px] font-body tabular-nums">Week 3</text>
+            <text x="520" y="228" text-anchor="middle" class="fill-on-surface-variant text-[12px] font-body tabular-nums">Week 4 (Current)</text>
+            <text x="680" y="228" text-anchor="middle" class="fill-primary text-[12px] font-label">Next Watch Window</text>
+            <text x="820" y="228" text-anchor="middle" class="fill-primary text-[12px] font-label">Follow-Up</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Sakura Weekly / Monthly Trend Summaries -->
+      <section class="grid grid-cols-12 gap-6 items-stretch">
+        <article class="col-span-12 md:col-span-6 bg-surface border border-outline-variant rounded-lg p-6 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-headline-sm text-on-surface">Sakura AI Trend Summary</h3>
+            <span id="summary-confirmed-pill" class="px-2.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm">92 Confirmed</span>
+          </div>
+          <ul id="summary-list" class="font-body text-body-md text-on-surface space-y-2 list-disc list-inside"></ul>
+        </article>
+
+        <article class="col-span-12 md:col-span-6 bg-surface border border-outline-variant rounded-lg p-6 flex flex-col gap-3">
+          <h3 class="font-headline text-headline-sm text-on-surface">Process Watchlist</h3>
+          <div id="watchlist-container" class="flex flex-col gap-2.5"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var roleSelect = document.getElementById('role-switcher');
+      try {
+        var savedRole = localStorage.getItem('sakura_qc_role');
+        if (savedRole) roleSelect.value = savedRole;
+      } catch (e) {}
+      roleSelect.addEventListener('change', function () {
+        try { localStorage.setItem('sakura_qc_role', roleSelect.value); } catch (e) {}
+      });
+
+      var cases = SakuraStore.loadCases();
+      var stats = SakuraStore.getStats(cases);
+      var confirmed = cases.filter(function (c) { return c.status === 'Confirmed'; });
+
+      var byProc = { 'Molding': 0, 'Trimming': 0, 'Handling': 0, 'Hole & Feature Finishing': 0, 'Packaging': 0 };
+      var m01Count = 0;
+      var moldingSinkCount = 0;
+      var pkgScratch = 0;
+      var pkgCrack = 0;
+
+      confirmed.forEach(function (c) {
+        if (byProc[c.confirmedProcess] !== undefined) byProc[c.confirmedProcess]++;
+        if (c.confirmedOriginMachine === 'M-01') m01Count++;
+        if (c.confirmedProcess === 'Molding' && c.defectType === 'Sink Mark') moldingSinkCount++;
+        if (c.confirmedProcess === 'Packaging' && c.defectType === 'Scratch') pkgScratch++;
+        if (c.confirmedProcess === 'Packaging' && c.defectType === 'Crack') pkgCrack++;
+      });
+
+      document.getElementById('trend-confirmed-badge').textContent =
+        stats.confirmedOrigin + ' Confirmed Origin Cases • ' + stats.totalInspected + ' Total Inspected';
+      document.getElementById('summary-confirmed-pill').textContent = stats.confirmedOrigin + ' Confirmed';
+
+      var otherSum = byProc['Trimming'] + byProc['Handling'] + byProc['Hole & Feature Finishing'];
+      document.getElementById('trend-legend').innerHTML =
+        '<span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-4 h-0.5 bg-near-black inline-block"></span>Molding (' + byProc['Molding'] + ')</span>' +
+        '<span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-4 h-0.5 bg-primary inline-block"></span>Packaging (' + byProc['Packaging'] + ')</span>' +
+        '<span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-4 h-0.5 bg-outline inline-block"></span>Trimming / Handling / Feature Finishing (' + otherSum + ')</span>' +
+        '<span class="inline-flex items-center gap-1.5 text-primary"><span class="w-4 h-0.5 border-t-2 border-dashed border-primary inline-block"></span>Illustrative Watchlist</span>';
+
+      document.getElementById('summary-list').innerHTML =
+        '<li><strong>Molding (' + byProc['Molding'] + ' cases):</strong> Sink Mark is the leading defect (' + moldingSinkCount + ' cases), led by Line 1 / Molding / M-01 (' + m01Count + ' cases).</li>' +
+        '<li><strong>Packaging (' + byProc['Packaging'] + ' cases):</strong> Scratch (' + pkgScratch + ' cases) and Crack (' + pkgCrack + ' cases) linked to tray dividers and lid closure.</li>' +
+        '<li><strong>Trimming (' + byProc['Trimming'] + ') • Handling (' + byProc['Handling'] + ') • Hole &amp; Feature Finishing (' + byProc['Hole & Feature Finishing'] + '):</strong> Steady at ' + otherSum + ' combined cases (excludes ' + stats.pending + ' Pending QC and ' + stats.unknownOrigin + ' Unknown).</li>';
+
+      document.getElementById('watchlist-container').innerHTML =
+        '<div class="rounded bg-surface-container-low border border-outline-variant p-3 flex items-center justify-between gap-3">' +
+          '<div>' +
+            '<p class="font-label text-label-md text-on-surface">Line 1 / Molding / M-01 (' + m01Count + ' confirmed • ' + moldingSinkCount + ' Molding Sink Marks)</p>' +
+            '<p class="font-body text-label-sm text-on-surface-variant">Upward case count — verify holding pressure and gate cooling balance.</p>' +
+          '</div>' +
+          '<span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">High Priority</span>' +
+        '</div>' +
+        '<div class="rounded bg-surface-container-low border border-outline-variant p-3 flex items-center justify-between gap-3">' +
+          '<div>' +
+            '<p class="font-label text-label-md text-on-surface">Packaging × Scratch / Crack (' + byProc['Packaging'] + ' confirmed)</p>' +
+            '<p class="font-body text-label-sm text-on-surface-variant">Recurring handling pattern — inspect tray divider liners.</p>' +
+          '</div>' +
+          '<span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">Moderate</span>' +
+        '</div>';
+
+      var tfBtns = document.querySelectorAll('.tf-btn');
+      var chartTitle = document.getElementById('chart-title');
+      tfBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tf = btn.getAttribute('data-tf');
+          tfBtns.forEach(function (b) {
+            var act = b === btn;
+            b.className = act
+              ? 'tf-btn px-3.5 py-2 rounded bg-near-black text-on-near-black font-label text-label-md'
+              : 'tf-btn px-3.5 py-2 rounded bg-surface border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low';
+          });
+          chartTitle.textContent = tf === 'weekly'
+            ? 'Confirmed Case Counts by Process (Weekly)'
+            : 'Confirmed Case Counts by Process (Monthly)';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

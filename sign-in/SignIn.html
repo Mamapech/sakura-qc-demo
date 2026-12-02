@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Sakura QC — Quality Inspection Demo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B84710',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FBE9DC',
+        'on-primary-container': '#5B1B00',
+        'accent': '#B84710',
+        'on-accent': '#FFFFFF',
+        'near-black': '#171717',
+        'on-near-black': '#FFFFFF',
+        'secondary': '#262626',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EAE6E1',
+        'on-secondary-container': '#171717',
+        'background': '#F3F0EC',
+        'on-background': '#171717',
+        'surface': '#FFFFFF',
+        'on-surface': '#171717',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F6F3',
+        'surface-container': '#EDE9E3',
+        'surface-container-high': '#E2DDD5',
+        'on-surface-variant': '#52525B',
+        'outline': '#71717A',
+        'outline-variant': '#DFDAD2',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'info': '#1E40AF',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'inverse-surface': '#171717',
+        'inverse-on-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Josefin Sans"', 'sans-serif'],
+        'metric': ['"Josefin Sans"', 'sans-serif'],
+        'headline': ['"Josefin Sans"', 'sans-serif'],
+        'body': ['"Josefin Sans"', 'sans-serif'],
+        'label': ['"Josefin Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['68px', { lineHeight: '74px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'metric-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Josefin+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html, body { font-family: 'Josefin Sans', 'Inter', sans-serif; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Left Near-Black #171717 Brand Panel -->
+  <section class="lg:col-span-5 bg-near-black text-on-near-black p-10 lg:p-12 flex flex-col justify-between gap-8">
+    <div class="flex items-center justify-between">
+      <a href="../home/Home.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded bg-surface text-near-black inline-flex items-center justify-center">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-near-black" data-design-text-token="headline-sm">Sakura QC</span>
+      </a>
+      <a href="../home/Home.html" class="font-label text-label-md text-on-near-black/75 hover:text-on-near-black inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        Home
+      </a>
+    </div>
+
+    <div class="flex flex-col gap-4 max-w-md">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary font-label text-label-sm text-on-near-black/90">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+          Tier 2 Side-Mirror Bracket Inspection
+        </span>
+        <span class="px-2.5 py-1 rounded bg-secondary font-label text-label-sm text-on-near-black/90">DEMO / Sample Data</span>
+      </div>
+      <h1 class="font-headline text-headline-lg text-on-near-black text-balance">
+        Pre-Rejection Inspection &amp; Engineering Feedback
+      </h1>
+      <p class="font-body text-body-lg text-on-near-black/75 text-pretty">
+        Every Side Mirror Mounting Bracket (MB-T2-3102) enters inspection before rejection. YOLO flags visible defects, Sakura AI guides QC checks, QC confirms Pass or Reject, and Engineering investigates confirmed rejects.
+      </p>
+    </div>
+
+    <div class="border-t border-secondary pt-6 flex flex-col gap-2">
+      <p class="font-label text-label-sm text-on-near-black/60">Available Demo Roles</p>
+      <p class="font-body text-body-md text-on-near-black/80">
+        QC Expert • User • Chairman • Production Manager • Lead Production Engineer
+      </p>
+    </div>
+  </section>
+
+  <!-- Right Warm-Gray #F3F0EC Centered Form Panel -->
+  <main class="lg:col-span-7 bg-background flex items-center justify-center p-8 lg:p-12">
+    <div class="w-full max-w-lg bg-surface border border-outline-variant rounded-lg p-8 flex flex-col gap-6">
+      <div class="flex flex-col gap-1.5">
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Sign In</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">
+          Select a demo role to explore the Sakura QC inspection and engineering workflow.
+        </p>
+      </div>
+
+      <!-- Role Selection -->
+      <div class="flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Demo Role</span>
+        <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Select user role">
+          <button type="button" data-role-btn="QC Expert" class="role-btn px-3.5 py-2 rounded border border-primary bg-primary-container text-on-primary-container font-label text-label-md text-center transition-colors duration-state-change">
+            QC Expert
+          </button>
+          <button type="button" data-role-btn="User" class="role-btn px-3.5 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md text-center hover:bg-surface-container-low transition-colors duration-state-change">
+            User
+          </button>
+          <button type="button" data-role-btn="Chairman" class="role-btn px-3.5 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md text-center hover:bg-surface-container-low transition-colors duration-state-change">
+            Chairman
+          </button>
+          <button type="button" data-role-btn="Production Manager" class="role-btn px-3.5 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md text-center hover:bg-surface-container-low transition-colors duration-state-change">
+            Production Manager
+          </button>
+          <button type="button" data-role-btn="Lead Production Engineer" class="role-btn px-3.5 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md text-center hover:bg-surface-container-low transition-colors duration-state-change">
+            Lead Production Engineer
+          </button>
+        </div>
+        <p id="role-hint" class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          QC Expert: Review flagged parts, confirm Pass or Reject, simulate conveyor routing, and send verified rejects to Engineering.
+        </p>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="sign-in-form" class="flex flex-col gap-4" novalidate>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Work Email</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+            <input id="email-input" type="email" value="h.tanaka@sakuraqc.com" placeholder="inspector@sakuraqc.com" inputmode="email" class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+            <input id="password-input" type="password" value="sakura-qc-2026" placeholder="Enter password" autocomplete="current-password" class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+
+        <p id="form-error" role="alert" class="hidden font-body text-body-md text-error bg-error-container px-3 py-2 rounded">
+          Please enter a valid work email and password.
+        </p>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-accent transition-colors duration-state-change mt-1">
+          <span data-design-text-token="label-lg">Sign In to Demo</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var selectedRole = 'QC Expert';
+      var roleDescriptions = {
+        'QC Expert': 'QC Expert: Review flagged parts, confirm Pass or Reject, simulate conveyor routing, and send verified rejects to Engineering.',
+        'User': 'User: Capture mounting brackets at Live Inspection, log manual caliper checks, and monitor the QC queue.',
+        'Chairman': 'Chairman: View executive inspection counts, confirmed origin heat maps, and weekly defect trends.',
+        'Production Manager': 'Production Manager: Investigate Engineering Feedback cases, assign line/machine origins, and record corrective actions.',
+        'Lead Production Engineer': 'Lead Production Engineer: Investigate root causes, record corrective actions, and verify post-action results.'
+      };
+      var roleEmails = {
+        'QC Expert': 'h.tanaka@sakuraqc.com',
+        'User': 'm.sato@sakuraqc.com',
+        'Chairman': 'k.watanabe@sakuraqc.com',
+        'Production Manager': 't.nakamura@sakuraqc.com',
+        'Lead Production Engineer': 'a.kobayashi@sakuraqc.com'
+      };
+
+      var buttons = document.querySelectorAll('.role-btn');
+      var roleHint = document.getElementById('role-hint');
+      var emailInput = document.getElementById('email-input');
+      var passwordInput = document.getElementById('password-input');
+      var formError = document.getElementById('form-error');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedRole = btn.getAttribute('data-role-btn');
+          buttons.forEach(function (b) {
+            var active = b.getAttribute('data-role-btn') === selectedRole;
+            b.className = active
+              ? 'role-btn px-3.5 py-2 rounded border border-primary bg-primary-container text-on-primary-container font-label text-label-md text-center transition-colors duration-state-change'
+              : 'role-btn px-3.5 py-2 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-md text-center hover:bg-surface-container-low transition-colors duration-state-change';
+          });
+          roleHint.textContent = roleDescriptions[selectedRole];
+          emailInput.value = roleEmails[selectedRole];
+        });
+      });
+
+      document.getElementById('sign-in-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = emailInput.value.trim();
+        var pass = passwordInput.value.trim();
+        if (!email || email.indexOf('@') === -1 || !pass) {
+          formError.classList.remove('hidden');
+          return;
+        }
+        formError.classList.add('hidden');
+        try { localStorage.setItem('sakura_qc_role', selectedRole); } catch (err) {}
+
+        if (selectedRole === 'Chairman') {
+          window.location.href = '../dashboard/Dashboard.html';
+        } else if (selectedRole === 'Production Manager' || selectedRole === 'Lead Production Engineer') {
+          window.location.href = '../production-feedback/ProductionFeedback.html';
+        } else if (selectedRole === 'User') {
+          window.location.href = '../intake/Intake.html';
+        } else {
+          window.location.href = '../review-queue/ReviewQueue.html';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
