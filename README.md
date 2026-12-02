@@ -53,13 +53,6 @@ python3 -m http.server 8000
 
 An internet connection is needed for the styles (Tailwind CDN) and fonts (Google Fonts).
 
-## Publish on GitHub Pages
-
-1. Create a new public repository and upload all files in this folder (keep the folder structure).
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
-4. After a minute the site is live at `https://<your-github-user>.github.io/<repo-name>/`. Put that link at the top of this README and on the demo slide.
-
 ## Built with
 
 - HTML + [Tailwind CSS](https://tailwindcss.com) (CDN) + a little JavaScript
